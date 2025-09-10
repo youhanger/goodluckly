@@ -67,29 +67,32 @@ ASGI_APPLICATION = 'spug.routing.application'
 
 DATABASES = {
     'default': {
-        'ATOMIC_REQUESTS': True,
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv('DB_NAME', 'spug'),
+        'USER': os.getenv('POSTGRES_USER', 'spug'),
+        'PASSWORD': os.getenv('POSTGRES_PASSWORD', 'Spug@5t6y7u8i'),
+        'HOST': os.getenv('DB_HOST', '127.0.0.1'),
+        'PORT': os.getenv('DB_PORT', '5435'),
+        'ATOMIC_REQUESTS': True
     }
 }
+REDIS_PASSWORD = 'redis@5t6y7u8i'
+REDIS_URL = os.getenv('REDIS_URL', f'redis://:{REDIS_PASSWORD}@127.0.0.1:6379/1')
 
 CACHES = {
     "default": {
         "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": "redis://127.0.0.1:6379/1",
+        "LOCATION": REDIS_URL,
         "OPTIONS": {
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
         }
     }
 }
-
 CHANNEL_LAYERS = {
-    "default": {
-        "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {
-            "hosts": [("127.0.0.1", 6379)],
-            "capacity": 1000,
-            "expiry": 120,
+    'default': {
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {
+            "hosts": [REDIS_URL],
         },
     },
 }

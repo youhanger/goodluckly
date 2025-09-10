@@ -1,1 +1,25 @@
-/.idea/
+# Dependency directories
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.production
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE specific files
+.idea/
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Build files
+dist/
+build/
